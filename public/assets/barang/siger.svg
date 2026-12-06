@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fdf2f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="95" fill="#ffffff" opacity="0.65"/>
+  <path d="M90 196 Q140 130 200 84 Q260 130 310 196 Q255 170 200 184 Q145 170 90 196 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+  <path d="M200 84 L200 56 M168 106 L156 68 M232 106 L244 68" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="200" cy="54" r="6" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
+  <circle cx="155" cy="66" r="5" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
+  <circle cx="245" cy="66" r="5" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
+  <circle cx="200" cy="144" r="9" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#92400e">SIGER &amp; CUNDUK MENTUL</text>
+</svg>

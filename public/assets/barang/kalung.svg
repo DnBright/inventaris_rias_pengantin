@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="95" fill="#ffffff" opacity="0.7"/>
+  <path d="M126 86 Q200 205 274 86" fill="none" stroke="#9ca3af" stroke-width="3"/>
+  <path d="M138 102 Q200 226 262 102" fill="none" stroke="#db2777" stroke-width="2"/>
+  <circle cx="136" cy="98" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="152" cy="126" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="174" cy="148" r="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="226" cy="148" r="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="248" cy="126" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="264" cy="98" r="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="200,152 214,174 200,198 186,174" fill="#db2777" stroke="#831843" stroke-width="2"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#831843">KALUNG PENGANTIN</text>
+</svg>

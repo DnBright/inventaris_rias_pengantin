@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="95" fill="#ffffff" opacity="0.75"/>
+  <path d="M115 110 L132 204 L145 204 L148 152 Q188 188 265 204 Q290 206 292 192 Q272 178 230 162 Q176 138 140 98 Z" fill="#ffffff" stroke="#db2777" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M225 162 Q238 148 252 168" fill="none" stroke="#be185d" stroke-width="2.5"/>
+  <circle cx="240" cy="160" r="5" fill="#f472b6"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#831843">SEPATU HEELS PENGANTIN</text>
+</svg>

@@ -5,12 +5,12 @@
     <title>{{ $judul }}</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1e293b; }
-        h1 { font-size: 16px; margin: 0 0 4px 0; color: #1e3a8a; }
-        .meta { font-size: 10px; color: #475569; margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }
+        h1 { font-size: 16px; margin: 0 0 4px 0; color: #6b21a8; }
+        .meta { font-size: 10px; color: #475569; margin-bottom: 12px; border-bottom: 1px solid #fbcfe8; padding-bottom: 8px; }
         .summary { font-weight: bold; margin-bottom: 8px; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
-        th { background-color: #eff6ff; color: #1e3a8a; font-weight: bold; }
+        th, td { border: 1px solid #e9d5ff; padding: 5px 6px; text-align: left; vertical-align: top; }
+        th { background-color: #fdf2f8; color: #831843; font-weight: bold; }
     </style>
 </head>
 <body>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="95" fill="#ffffff" opacity="0.72"/>
+  <path d="M106 164 A98 98 0 0 1 294 164 L200 206 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="200" y1="206" x2="132" y2="112" stroke="#9d174d" stroke-width="1.5"/>
+  <line x1="200" y1="206" x2="164" y2="94" stroke="#9d174d" stroke-width="1.5"/>
+  <line x1="200" y1="206" x2="200" y2="86" stroke="#9d174d" stroke-width="1.5"/>
+  <line x1="200" y1="206" x2="236" y2="94" stroke="#9d174d" stroke-width="1.5"/>
+  <line x1="200" y1="206" x2="268" y2="112" stroke="#9d174d" stroke-width="1.5"/>
+  <circle cx="200" cy="208" r="7" fill="#f59e0b"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#9d174d">KIPAS &amp; AKSESORI TANGAN</text>
+</svg>

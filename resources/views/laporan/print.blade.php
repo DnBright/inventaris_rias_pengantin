@@ -23,7 +23,7 @@
             </div>
         </div>
         <div class="no-print d-flex gap-2">
-            <button onclick="window.print()" class="btn btn-primary btn-sm">Cetak Halaman</button>
+            <button onclick="window.print()" class="btn btn-sm text-white" style="background:#db2777;">Cetak Halaman</button>
             <button onclick="window.close()" class="btn btn-outline-secondary btn-sm">Tutup</button>
         </div>
     </div>

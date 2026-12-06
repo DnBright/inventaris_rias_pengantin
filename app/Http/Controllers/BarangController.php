@@ -22,6 +22,7 @@ class BarangController extends Controller
         $search = trim((string) $request->input('q', ''));
         $kategoriId = $request->input('kategori_id');
         $status = $request->input('status');
+        $viewMode = $request->input('view', 'galeri') === 'tabel' ? 'tabel' : 'galeri';
 
         $barang = Barang::query()
             ->with('kategori')
@@ -40,7 +41,7 @@ class BarangController extends Controller
 
         $kategoriList = KategoriBarang::query()->orderBy('nama_kategori')->get();
 
-        return view('barang.index', compact('barang', 'kategoriList', 'search', 'kategoriId', 'status'));
+        return view('barang.index', compact('barang', 'kategoriList', 'search', 'kategoriId', 'status', 'viewMode'));
     }
 
     public function create(): View
@@ -160,8 +161,13 @@ class BarangController extends Controller
                 ->with('error', 'Barang sedang dalam penyewaan aktif. Ubah kondisi fisik melalui proses Pengembalian Barang.');
         }
 
+        if ($request->boolean('hapus_foto') && $barang->hasUploadedFoto()) {
+            Storage::disk('public')->delete($barang->foto);
+            $barang->foto = null;
+        }
+
         if ($request->hasFile('foto')) {
-            if ($barang->foto !== null) {
+            if ($barang->hasUploadedFoto()) {
                 Storage::disk('public')->delete($barang->foto);
             }
             $barang->foto = $request->file('foto')->store('barang', 'public');
@@ -213,7 +219,7 @@ class BarangController extends Controller
             return back()->with('error', 'Barang tidak dapat dihapus karena memiliki riwayat transaksi penyewaan.');
         }
 
-        if ($barang->foto !== null) {
+        if ($barang->hasUploadedFoto()) {
             Storage::disk('public')->delete($barang->foto);
         }
 

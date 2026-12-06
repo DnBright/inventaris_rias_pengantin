@@ -20,10 +20,10 @@
     @endphp
     @foreach($tabs as $key => $tab)
         <li class="nav-item">
-            <a class="nav-link {{ $statusFilter === $key ? 'active' : 'bg-white border text-dark' }} btn-sm py-1 px-3"
+            <a class="nav-link {{ $statusFilter === $key ? 'active' : 'bg-white border text-dark' }} btn-sm py-1 px-3 rounded-pill"
                href="{{ route('monitoring.index', array_filter(['status' => $key, 'kategori_id' => $kategoriId, 'q' => $search])) }}">
                 {{ $tab['label'] }}
-                <span class="badge {{ $statusFilter === $key ? 'bg-white text-primary' : $tab['badge'] }} ms-1">{{ $tab['count'] }}</span>
+                <span class="badge rounded-pill {{ $statusFilter === $key ? 'bg-white text-primary' : $tab['badge'] }} ms-1">{{ $tab['count'] }}</span>
             </a>
         </li>
     @endforeach
@@ -58,7 +58,7 @@
             <table class="table table-hover align-middle mb-0 small">
                 <thead>
                     <tr>
-                        <th>Kode & Nama Barang</th>
+                        <th>Perlengkapan</th>
                         <th>Kategori</th>
                         <th>Status</th>
                         <th>Info Penyewa / Jatuh Tempo</th>
@@ -71,18 +71,23 @@
                         @php($activeTx = $item->activeDetailTransaksi?->transaksi)
                         <tr>
                             <td>
-                                <a href="{{ route('barang.show', $item) }}" class="fw-bold text-decoration-none">{{ $item->kode_barang }}</a>
-                                <div>{{ $item->nama_barang }}</div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="{{ $item->foto_url }}" alt="{{ $item->nama_barang }}" class="bridal-thumb">
+                                    <div>
+                                        <a href="{{ route('barang.show', $item) }}" class="fw-bold text-decoration-none">{{ $item->kode_barang }}</a>
+                                        <div>{{ $item->nama_barang }}</div>
+                                    </div>
+                                </div>
                             </td>
                             <td>{{ $item->kategori->nama_kategori }}</td>
-                            <td><span class="badge {{ $item->status_badge_class }}">{{ $item->status_label }}</span></td>
+                            <td><span class="badge rounded-pill {{ $item->status_badge_class }}">{{ $item->status_label }}</span></td>
                             <td>
                                 @if($activeTx)
                                     <div class="fw-semibold">{{ $activeTx->penyewa->nama }}</div>
                                     <div class="text-muted">
                                         {{ $activeTx->no_transaksi }} • Tempo: {{ $activeTx->tanggal_jatuh_tempo->format('d/m/Y') }}
                                         @if($activeTx->isOverdue())
-                                            <span class="badge bg-danger ms-1">{{ $activeTx->overdue_days }} hr terlambat</span>
+                                            <span class="badge bg-danger rounded-pill ms-1">{{ $activeTx->overdue_days }} hr terlambat</span>
                                         @endif
                                     </div>
                                 @else
@@ -92,11 +97,11 @@
                             <td class="text-muted">{{ \Illuminate\Support\Str::limit($item->catatan ?? '-', 50) }}</td>
                             <td class="text-end text-nowrap">
                                 @if($activeTx)
-                                    <a href="{{ route('pengembalian.create', ['transaksi_id' => $activeTx->id]) }}" class="btn btn-primary btn-sm">
+                                    <a href="{{ route('pengembalian.create', ['transaksi_id' => $activeTx->id]) }}" class="btn btn-primary btn-sm rounded-pill px-3">
                                         Proses Kembali
                                     </a>
                                 @endif
-                                <a href="{{ route('barang.show', $item) }}" class="btn btn-outline-secondary btn-sm">Detail</a>
+                                <a href="{{ route('barang.show', $item) }}" class="btn btn-outline-secondary btn-sm rounded-pill">Detail</a>
                             </td>
                         </tr>
                     @empty

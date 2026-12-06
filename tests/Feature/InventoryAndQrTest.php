@@ -6,6 +6,8 @@ use App\Models\Barang;
 use App\Models\KategoriBarang;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class InventoryAndQrTest extends TestCase
@@ -78,5 +80,47 @@ class InventoryAndQrTest extends TestCase
         ])->assertRedirect();
 
         $this->assertSame(Barang::STATUS_TERSEDIA, $barang->fresh()->status);
+    }
+
+    public function test_admin_can_upload_and_remove_barang_photo_and_switch_gallery_table_views(): void
+    {
+        Storage::fake('public');
+
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $kategori = KategoriBarang::query()->create(['nama_kategori' => 'Mahkota']);
+
+        $this->post('/barang', [
+            'kategori_id' => $kategori->id,
+            'kode_barang' => 'MK-888',
+            'nama_barang' => 'Mahkota Uji Foto',
+            'kondisi' => 'baik',
+            'harga_sewa' => 175000,
+            'foto' => UploadedFile::fake()->create('mahkota.jpg', 100, 'image/jpeg'),
+        ])->assertRedirect();
+
+        $barang = Barang::query()->where('kode_barang', 'MK-888')->firstOrFail();
+        $this->assertTrue($barang->hasUploadedFoto());
+        Storage::disk('public')->assertExists($barang->foto);
+        $this->assertStringContainsString('storage/barang/', $barang->foto_url);
+
+        $this->get(route('barang.index', ['view' => 'galeri']))->assertOk()->assertSee('MK-888');
+        $this->get(route('barang.index', ['view' => 'tabel']))->assertOk()->assertSee('MK-888');
+
+        // Remove uploaded photo -> falls back to built-in bridal SVG
+        $this->put(route('barang.update', $barang), [
+            'kategori_id' => $kategori->id,
+            'kode_barang' => 'MK-888',
+            'nama_barang' => 'Mahkota Uji Foto',
+            'qr_code' => 'QR-MK-888',
+            'kondisi' => 'baik',
+            'harga_sewa' => 175000,
+            'hapus_foto' => '1',
+        ])->assertRedirect(route('barang.show', $barang));
+
+        $barang->refresh();
+        $this->assertFalse($barang->hasUploadedFoto());
+        $this->assertStringContainsString('assets/barang/', $barang->foto_url);
     }
 }

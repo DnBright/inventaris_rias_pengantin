@@ -57,6 +57,7 @@ class QrScanController extends Controller
                 'status_label' => $barang->status_label,
                 'harga_sewa' => $barang->harga_sewa,
                 'catatan' => $barang->catatan,
+                'foto_url' => $barang->foto_url,
                 'is_available' => $barang->isAvailableForRental(),
                 'detail_url' => route('barang.show', $barang),
             ],

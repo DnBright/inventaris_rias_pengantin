@@ -120,6 +120,11 @@ class OverdueReminderAndReportTest extends TestCase
     public function test_seeder_and_all_pages_and_reports_work(): void
     {
         $this->seed(DatabaseSeeder::class);
+        // Re-running seeder must be idempotent without duplicate errors
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertGreaterThan(20, Barang::query()->count());
+        $this->assertSame(26, Barang::query()->count());
 
         $admin = User::query()->where('username', 'admin')->firstOrFail();
         $this->actingAs($admin);

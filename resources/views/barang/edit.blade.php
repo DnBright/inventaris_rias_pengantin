@@ -49,9 +49,20 @@
                                 <div class="form-text text-danger">Barang sedang disewa; kondisi diubah melalui menu Pengembalian Barang.</div>
                             @endif
                         </div>
-                        <div class="col-12">
-                            <label for="foto" class="form-label fw-semibold">Ganti Foto Barang (Opsional)</label>
-                            <input type="file" id="foto" name="foto" class="form-control" accept="image/*">
+                        <div class="col-md-8">
+                            <label for="foto" class="form-label fw-semibold">Ganti Foto Barang (JPG/PNG/WEBP, Maks 2MB)</label>
+                            <input type="file" id="foto" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp">
+                            @if($barang->hasUploadedFoto())
+                                <div class="form-check mt-2">
+                                    <input type="checkbox" class="form-check-input" id="hapus_foto" name="hapus_foto" value="1">
+                                    <label class="form-check-label small text-danger" for="hapus_foto">
+                                        Hapus foto unggahan (gunakan ilustrasi bawaan)
+                                    </label>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center justify-content-center">
+                            <img id="foto-preview" src="{{ $barang->foto_url }}" alt="{{ $barang->nama_barang }}" class="rounded-3 border" style="height: 88px; width: 120px; object-fit: cover;">
                         </div>
                         <div class="col-12">
                             <label for="catatan" class="form-label fw-semibold">Catatan</label>
@@ -59,12 +70,26 @@
                         </div>
                     </div>
                     <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                        <a href="{{ route('barang.show', $barang) }}" class="btn btn-outline-secondary">Batal</a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">Simpan Perubahan</button>
+                        <a href="{{ route('barang.show', $barang) }}" class="btn btn-outline-secondary rounded-pill px-3">Batal</a>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+document.getElementById('foto')?.addEventListener('change', function(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        document.getElementById('foto-preview').src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+</script>
+@endpush
 @endsection

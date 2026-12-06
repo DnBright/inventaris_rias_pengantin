@@ -21,7 +21,7 @@
             <div class="card-body" id="scan-result-box">
                 <div class="text-center text-muted py-5">
                     <i class="bi bi-qr-code-scan display-4 text-primary opacity-50 d-block mb-3"></i>
-                    <p class="mb-0">Arahkan kamera ke QR Code pada perlengkapan rias atau ketik kode barang untuk melihat status & informasi detail.</p>
+                    <p class="mb-0">Arahkan kamera ke QR Code pada perlengkapan rias atau ketik kode barang untuk melihat foto, status &amp; informasi detail.</p>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@ window.handleMainQrScan = async function(code) {
         if (data.active_rental) {
             const r = data.active_rental;
             rentalHtml = `
-                <div class="alert ${r.is_overdue ? 'alert-danger' : 'alert-info'} mt-3">
+                <div class="alert ${r.is_overdue ? 'alert-danger' : 'alert-info'} mt-3 border-0 shadow-sm">
                     <div class="fw-bold mb-1">Sedang Disewa — ${r.no_transaksi}</div>
                     <div class="small">
                         Penyewa: <strong>${r.penyewa_nama}</strong> (${r.penyewa_telepon})<br>
@@ -66,37 +66,42 @@ window.handleMainQrScan = async function(code) {
                         ${r.is_overdue ? `<span class="badge bg-danger ms-1">Terlambat ${r.overdue_days} hari</span>` : ''}
                     </div>
                     <div class="mt-2 d-flex gap-2">
-                        <a href="${r.return_url}" class="btn btn-primary btn-sm">Proses Pengembalian</a>
-                        <a href="${r.transaksi_url}" class="btn btn-outline-dark btn-sm">Lihat Transaksi</a>
+                        <a href="${r.return_url}" class="btn btn-primary btn-sm rounded-pill">Proses Pengembalian</a>
+                        <a href="${r.transaksi_url}" class="btn btn-outline-dark btn-sm rounded-pill">Lihat Transaksi</a>
                     </div>
                 </div>
             `;
         }
 
         const rentAction = b.is_available
-            ? `<a href="{{ route('transaksi.create') }}?barang_id=${b.id}" class="btn btn-success btn-sm"><i class="bi bi-bag-plus me-1"></i>Sewakan Barang Ini</a>`
+            ? `<a href="{{ route('transaksi.create') }}?barang_id=${b.id}" class="btn btn-success btn-sm rounded-pill px-3"><i class="bi bi-bag-plus me-1"></i>Sewakan Barang Ini</a>`
             : '';
 
         resultBox.innerHTML = `
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <div>
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-1">${b.kategori}</span>
-                    <h2 class="h5 fw-bold mb-0">${b.kode_barang} — ${b.nama_barang}</h2>
-                    <small class="text-muted font-monospace">QR: ${b.qr_code}</small>
+            <div class="d-flex flex-column flex-sm-row gap-3 mb-3 align-items-start">
+                <img src="${b.foto_url}" alt="${b.nama_barang}" class="rounded-3 border bg-light" style="width: 128px; height: 96px; object-fit: cover;">
+                <div class="flex-grow-1 w-100">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-1">${b.kategori}</span>
+                            <h2 class="h5 fw-bold mb-0">${b.kode_barang} — ${b.nama_barang}</h2>
+                            <small class="text-muted font-monospace">QR: ${b.qr_code}</small>
+                        </div>
+                        <span class="badge rounded-pill ${statusBadge} fs-6">${b.status_label}</span>
+                    </div>
                 </div>
-                <span class="badge ${statusBadge} fs-6">${b.status_label}</span>
             </div>
             <dl class="row small mb-3">
                 <dt class="col-sm-4 text-muted">Kondisi Fisik</dt>
                 <dd class="col-sm-8">${b.kondisi_label}</dd>
                 <dt class="col-sm-4 text-muted">Harga Sewa Satuan</dt>
-                <dd class="col-sm-8">Rp ${Number(b.harga_sewa).toLocaleString('id-ID')}</dd>
+                <dd class="col-sm-8 fw-semibold">Rp ${Number(b.harga_sewa).toLocaleString('id-ID')}</dd>
                 <dt class="col-sm-4 text-muted">Catatan</dt>
                 <dd class="col-sm-8">${b.catatan || '-'}</dd>
             </dl>
             <div class="d-flex flex-wrap gap-2">
                 ${rentAction}
-                <a href="${b.detail_url}" class="btn btn-outline-primary btn-sm">Buka Halaman Detail & Riwayat</a>
+                <a href="${b.detail_url}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Buka Halaman Detail &amp; Riwayat</a>
             </div>
             ${rentalHtml}
         `;

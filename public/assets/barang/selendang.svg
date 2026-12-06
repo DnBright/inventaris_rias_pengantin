@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="95" fill="#ffffff" opacity="0.72"/>
+  <path d="M112 96 Q170 68 232 98 Q276 120 296 198 Q232 224 168 204 Q124 188 112 96 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5" opacity="0.9"/>
+  <path d="M138 114 Q188 94 240 120 Q266 146 274 184" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <circle cx="194" cy="148" r="6" fill="#7e22ce"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#6b21a8">SELENDANG &amp; KAIN</text>
+</svg>

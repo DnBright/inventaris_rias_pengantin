@@ -1,20 +1,44 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard')
-@section('page_title', 'Dashboard')
-@section('page_subtitle', 'Ringkasan inventaris, pengingat keterlambatan, dan aktivitas penyewaan')
+@section('page_title', 'Dashboard Bridal Salon')
+@section('page_subtitle', 'Ringkasan koleksi perlengkapan, pengingat keterlambatan, dan aktivitas penyewaan')
 
 @section('content')
+{{-- Header Banner Salon --}}
+<div class="card border-0 mb-4 overflow-hidden text-white" style="background: linear-gradient(125deg, #4c1d95 0%, #7e22ce 48%, #db2777 100%);">
+    <div class="card-body p-3 p-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="small text-uppercase fw-semibold opacity-75" style="letter-spacing: 0.08em;">
+                <i class="bi bi-flower1 me-1"></i>Manajemen Inventaris Rias Pengantin
+            </div>
+            <h2 class="h4 font-serif-bridal fw-bold mb-1 mt-1">Selamat Datang, {{ Auth::user()->nama }}</h2>
+            <p class="small mb-0 opacity-90">Pantau ketersediaan koleksi satuan, scan QR label, dan tindak lanjuti pengembalian jatuh tempo.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('transaksi.create') }}" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 text-primary">
+                <i class="bi bi-bag-plus me-1"></i>Buat Penyewaan
+            </a>
+            <a href="{{ route('pengembalian.create') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3">
+                <i class="bi bi-arrow-return-left me-1"></i>Proses Pengembalian
+            </a>
+            <a href="{{ route('scan.index') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3">
+                <i class="bi bi-qr-code-scan me-1"></i>Scan QR
+            </a>
+        </div>
+    </div>
+</div>
+
 {{-- Kartu Ringkasan Status Barang --}}
 <div class="row g-3 mb-4">
     @php
         $cards = [
-            ['label' => 'Total Barang', 'value' => $summary['total'], 'icon' => 'bi-box-seam', 'bg' => 'bg-primary bg-opacity-10 text-primary', 'url' => route('barang.index')],
-            ['label' => 'Tersedia', 'value' => $summary['tersedia'], 'icon' => 'bi-check-circle', 'bg' => 'bg-success bg-opacity-10 text-success', 'url' => route('monitoring.index', ['status' => 'tersedia'])],
-            ['label' => 'Disewa', 'value' => $summary['disewa'], 'icon' => 'bi-bag-check', 'bg' => 'bg-info bg-opacity-10 text-primary', 'url' => route('monitoring.index', ['status' => 'disewa'])],
-            ['label' => 'Terlambat', 'value' => $summary['terlambat'], 'icon' => 'bi-exclamation-triangle', 'bg' => 'bg-danger bg-opacity-10 text-danger', 'url' => route('monitoring.index', ['status' => 'terlambat'])],
-            ['label' => 'Rusak', 'value' => $summary['rusak'], 'icon' => 'bi-tools', 'bg' => 'bg-warning bg-opacity-10 text-warning-emphasis', 'url' => route('monitoring.index', ['status' => 'rusak'])],
-            ['label' => 'Hilang', 'value' => $summary['hilang'], 'icon' => 'bi-question-octagon', 'bg' => 'bg-dark bg-opacity-10 text-dark', 'url' => route('monitoring.index', ['status' => 'hilang'])],
+            ['label' => 'Total Barang', 'value' => $summary['total'], 'icon' => 'bi-stars', 'bg' => 'background:#fdf2f8; color:#db2777;', 'url' => route('barang.index')],
+            ['label' => 'Tersedia', 'value' => $summary['tersedia'], 'icon' => 'bi-check-circle', 'bg' => 'background:#ecfdf5; color:#059669;', 'url' => route('monitoring.index', ['status' => 'tersedia'])],
+            ['label' => 'Disewa', 'value' => $summary['disewa'], 'icon' => 'bi-bag-heart', 'bg' => 'background:#f5f3ff; color:#7e22ce;', 'url' => route('monitoring.index', ['status' => 'disewa'])],
+            ['label' => 'Terlambat', 'value' => $summary['terlambat'], 'icon' => 'bi-exclamation-triangle', 'bg' => 'background:#fef2f2; color:#dc2626;', 'url' => route('monitoring.index', ['status' => 'terlambat'])],
+            ['label' => 'Rusak', 'value' => $summary['rusak'], 'icon' => 'bi-tools', 'bg' => 'background:#fffbeb; color:#d97706;', 'url' => route('monitoring.index', ['status' => 'rusak'])],
+            ['label' => 'Hilang', 'value' => $summary['hilang'], 'icon' => 'bi-question-octagon', 'bg' => 'background:#f1f5f9; color:#334155;', 'url' => route('monitoring.index', ['status' => 'hilang'])],
         ];
     @endphp
 
@@ -24,10 +48,10 @@
                 <div class="card stat-card h-100">
                     <div class="card-body d-flex align-items-center justify-content-between p-3">
                         <div>
-                            <div class="text-muted small">{{ $card['label'] }}</div>
-                            <div class="fs-3 fw-bold text-dark">{{ $card['value'] }}</div>
+                            <div class="text-muted small fw-medium">{{ $card['label'] }}</div>
+                            <div class="fs-3 fw-bold" style="color: #2d1b36;">{{ $card['value'] }}</div>
                         </div>
-                        <span class="stat-icon {{ $card['bg'] }}">
+                        <span class="stat-icon" style="{{ $card['bg'] }}">
                             <i class="bi {{ $card['icon'] }}"></i>
                         </span>
                     </div>
@@ -39,13 +63,13 @@
 
 {{-- Panel Pengingat Pengembalian Terlambat / Jatuh Tempo --}}
 @if($overdueReminders->isNotEmpty())
-<div class="card border-danger mb-4 shadow-sm">
-    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+<div class="card border-danger mb-4 shadow-sm overflow-hidden">
+    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="border-bottom: none;">
         <div>
             <i class="bi bi-bell-fill me-2"></i>
             <strong>Pengingat Pengembalian Terlambat / Melewati Jatuh Tempo ({{ $overdueReminders->count() }} Transaksi)</strong>
         </div>
-        <a href="{{ route('monitoring.index', ['status' => 'jatuh_tempo']) }}" class="btn btn-light btn-sm text-danger fw-semibold">
+        <a href="{{ route('monitoring.index', ['status' => 'jatuh_tempo']) }}" class="btn btn-light btn-sm text-danger fw-semibold rounded-pill px-3">
             Buka Monitoring Jatuh Tempo
         </a>
     </div>
@@ -55,7 +79,7 @@
                 <thead>
                     <tr>
                         <th>No. Transaksi</th>
-                        <th>Penyewa & Kontak</th>
+                        <th>Penyewa &amp; Kontak</th>
                         <th>Jatuh Tempo</th>
                         <th>Terlambat</th>
                         <th>Barang Belum Kembali</th>
@@ -75,11 +99,11 @@
                                 <small class="text-muted"><i class="bi bi-telephone me-1"></i>{{ $rem->penyewa->no_telepon }}</small>
                             </td>
                             <td>{{ $rem->tanggal_jatuh_tempo->format('d/m/Y') }}</td>
-                            <td><span class="badge bg-danger">{{ $rem->overdue_days }} hari</span></td>
+                            <td><span class="badge bg-danger rounded-pill">{{ $rem->overdue_days }} hari</span></td>
                             <td>
                                 <ul class="list-unstyled mb-0 small">
                                     @foreach($rem->detailTransaksi as $dt)
-                                        <li>
+                                        <li class="mb-1">
                                             <span class="badge bg-light text-dark border">{{ $dt->barang->kode_barang }}</span>
                                             {{ $dt->barang->nama_barang }}
                                         </li>
@@ -88,16 +112,16 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
-                                    <a href="{{ route('pengembalian.create', ['transaksi_id' => $rem->id]) }}" class="btn btn-primary btn-sm">
+                                    <a href="{{ route('pengembalian.create', ['transaksi_id' => $rem->id]) }}" class="btn btn-primary btn-sm rounded-pill px-3">
                                         <i class="bi bi-arrow-return-left me-1"></i>Proses Kembali
                                     </a>
                                     @if($rem->penyewa->whatsapp_number !== '')
                                         <a href="https://wa.me/{{ $rem->penyewa->whatsapp_number }}?text={{ urlencode('Halo '.$rem->penyewa->nama.', kami mengingatkan pengembalian perlengkapan rias transaksi '.$rem->no_transaksi.' yang jatuh tempo pada '.$rem->tanggal_jatuh_tempo->format('d/m/Y').'. Terima kasih.') }}"
-                                           target="_blank" rel="noopener" class="btn btn-outline-success btn-sm" title="Hubungi via WhatsApp">
+                                           target="_blank" rel="noopener" class="btn btn-outline-success btn-sm rounded-pill" title="Hubungi via WhatsApp">
                                             <i class="bi bi-whatsapp"></i>
                                         </a>
                                     @endif
-                                    <a href="tel:{{ $rem->penyewa->no_telepon }}" class="btn btn-outline-secondary btn-sm" title="Telepon Penyewa">
+                                    <a href="tel:{{ $rem->penyewa->no_telepon }}" class="btn btn-outline-secondary btn-sm rounded-pill" title="Telepon Penyewa">
                                         <i class="bi bi-telephone"></i>
                                     </a>
                                 </div>
@@ -110,12 +134,12 @@
     </div>
 </div>
 @else
-<div class="alert alert-primary bg-primary bg-opacity-10 border-primary border-opacity-25 text-primary d-flex align-items-center justify-content-between mb-4">
+<div class="alert border-0 shadow-sm d-flex align-items-center justify-content-between mb-4" style="background: #fdf2f8; color: #831843;">
     <div>
-        <i class="bi bi-check-circle-fill me-2"></i>
+        <i class="bi bi-check-circle-fill text-success me-2"></i>
         <strong>Tidak ada penyewaan terlambat.</strong> Seluruh pengembalian berada dalam batas tanggal jatuh tempo.
     </div>
-    <a href="{{ route('transaksi.create') }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('transaksi.create') }}" class="btn btn-primary btn-sm rounded-pill px-3">
         <i class="bi bi-plus-lg me-1"></i>Buat Penyewaan
     </a>
 </div>
@@ -128,8 +152,8 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-receipt me-2 text-primary"></i>Transaksi Terbaru</span>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('transaksi.create') }}" class="btn btn-primary btn-sm">+ Sewa Baru</a>
-                    <a href="{{ route('transaksi.index') }}" class="btn btn-outline-secondary btn-sm">Semua</a>
+                    <a href="{{ route('transaksi.create') }}" class="btn btn-primary btn-sm rounded-pill px-3">+ Sewa Baru</a>
+                    <a href="{{ route('transaksi.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill">Semua</a>
                 </div>
             </div>
             <div class="card-body p-0">
@@ -154,7 +178,7 @@
                                     <td>{{ $tx->tanggal_jatuh_tempo->format('d/m/Y') }}</td>
                                     <td>{{ $tx->detailTransaksi->count() }} unit</td>
                                     <td>
-                                        <span class="badge {{ $tx->status_badge_class }}">
+                                        <span class="badge rounded-pill {{ $tx->status_badge_class }}">
                                             {{ $tx->isOverdue() ? 'Terlambat ('.$tx->overdue_days.' hr)' : $tx->status_label }}
                                         </span>
                                     </td>
@@ -173,25 +197,28 @@
     <div class="col-lg-5">
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-search me-2 text-warning"></i>Barang Perlu Diperiksa</span>
-                <a href="{{ route('monitoring.index') }}" class="btn btn-outline-secondary btn-sm">Monitoring</a>
+                <span><i class="bi bi-search me-2 text-primary"></i>Barang Perlu Diperiksa</span>
+                <a href="{{ route('monitoring.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill">Monitoring</a>
             </div>
             <div class="card-body p-0">
                 <ul class="list-group list-group-flush">
                     @forelse($barangPerluDiperiksa as $item)
-                        <li class="list-group-item d-flex justify-content-between align-items-start gap-2">
-                            <div>
-                                <a href="{{ route('barang.show', $item) }}" class="fw-semibold text-decoration-none">
-                                    {{ $item->kode_barang }} — {{ $item->nama_barang }}
-                                </a>
-                                <div class="text-muted small">
-                                    {{ $item->kategori->nama_kategori }}
-                                    @if($item->activeDetailTransaksi?->transaksi)
-                                        • Penyewa: {{ $item->activeDetailTransaksi->transaksi->penyewa->nama }}
-                                    @endif
+                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2 py-2.5">
+                            <div class="d-flex align-items-center gap-2 min-width-0">
+                                <img src="{{ $item->foto_url }}" alt="{{ $item->nama_barang }}" class="bridal-thumb">
+                                <div class="min-width-0">
+                                    <a href="{{ route('barang.show', $item) }}" class="fw-semibold text-decoration-none d-block text-truncate" style="max-width: 240px;">
+                                        {{ $item->kode_barang }} — {{ $item->nama_barang }}
+                                    </a>
+                                    <div class="text-muted small">
+                                        {{ $item->kategori->nama_kategori }}
+                                        @if($item->activeDetailTransaksi?->transaksi)
+                                            • {{ $item->activeDetailTransaksi->transaksi->penyewa->nama }}
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
-                            <span class="badge {{ $item->status_badge_class }}">{{ $item->status_label }}</span>
+                            <span class="badge rounded-pill {{ $item->status_badge_class }}">{{ $item->status_label }}</span>
                         </li>
                     @empty
                         <li class="list-group-item text-center text-muted py-4">
@@ -207,8 +234,8 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-clock-history me-2 text-primary"></i>Aktivitas & Riwayat Status Barang Terbaru</span>
-                <a href="{{ route('riwayat.index') }}" class="btn btn-outline-secondary btn-sm">Lihat Semua Riwayat</a>
+                <span><i class="bi bi-clock-history me-2 text-primary"></i>Aktivitas &amp; Riwayat Status Barang Terbaru</span>
+                <a href="{{ route('riwayat.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill">Lihat Semua Riwayat</a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
